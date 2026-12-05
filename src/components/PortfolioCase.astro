@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { localizedRoutes, type Language } from '../lib/routes';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const otherLanguage = lang === 'en' ? 'es' : 'en';
+const content = {
+  en: {
+    title: 'Deploying a bilingual Astro portfolio to AWS',
+    description: 'How I use Astro, GitHub Actions, S3, and CloudFront to publish and update a static portfolio.',
+    back: 'Back to projects',
+    language: 'Español',
+    sections: [
+      ['The goal', 'I wanted a bilingual professional portfolio with a repeatable deployment and minimal operational overhead. Astro turns the English and Spanish content into separate static pages.'],
+      ['How a change goes live', 'A push to main triggers GitHub Actions. The workflow installs dependencies from the lockfile, builds the HTML and assets, and syncs the output to S3. CloudFront serves the site, and the workflow requests a cache invalidation when a distribution ID is configured.'],
+      ['The caching decision', 'The deployment gives HTML and metadata revalidation-friendly cache headers so edited pages can be picked up quickly. Built assets have their own caching policy, and Astro fingerprints the generated CSS.'],
+    ],
+    source: 'Inspect the deployment workflow',
+    consulting: 'Explore AWS consulting at GuatCloud',
+  },
+  es: {
+    title: 'Cómo desplegué un portafolio bilingüe con Astro y AWS',
+    description: 'Cómo uso Astro, GitHub Actions, S3 y CloudFront para publicar y actualizar un portafolio estático.',
+    back: 'Volver a proyectos',
+    language: 'English',
+    sections: [
+      ['El objetivo', 'Quería un portafolio profesional bilingüe con un despliegue repetible y poco mantenimiento. Astro convierte el contenido en inglés y español en páginas estáticas con sus propias URLs.'],
+      ['Cómo se publica un cambio', 'Un push a main activa GitHub Actions. El flujo instala las dependencias desde el lockfile, compila el HTML y los recursos y sincroniza la salida con S3. CloudFront distribuye el sitio y el flujo solicita una invalidación de caché cuando se configura el ID de distribución.'],
+      ['La decisión de caché', 'El despliegue asigna al HTML y a los metadatos encabezados que facilitan la revalidación cuando cambia una página. Los recursos tienen otra política de caché y Astro identifica el CSS generado con un hash.'],
+    ],
+    source: 'Ver el flujo de despliegue',
+    consulting: 'Ver consultoría AWS en GuatCloud',
+  },
+}[lang];
+---
+
+<Layout title={`${content.title} | Jacobo Gonzalez`} description={content.description} lang={lang} page="portfolioCase">
+  <main class="section">
+    <article class="section-inner max-w-3xl!">
+      <nav class="mb-10 flex flex-wrap gap-4">
+        <a class="btn-outline" href={`${localizedRoutes.home[lang]}#projects`}>{content.back}</a>
+        <a class="btn-outline" href={localizedRoutes.portfolioCase[otherLanguage]} hreflang={otherLanguage} lang={otherLanguage}>{content.language}</a>
+      </nav>
+      <h1 class="section-title">{content.title}</h1>
+      <p class="my-5 text-lg" style="color: var(--text-secondary);">{content.description}</p>
+      {content.sections.map(([heading, paragraph]) => (
+        <section class="my-8">
+          <h2 class="mb-2 text-xl font-semibold">{heading}</h2>
+          <p style="color: var(--text-secondary);">{paragraph}</p>
+        </section>
+      ))}
+      <div class="flex flex-wrap gap-4">
+        <a class="btn-outline" href="https://github.com/Jacobog3/resume-hugo-s3/blob/main/.github/workflows/build.yml">{content.source}</a>
+        <a class="btn-primary" href={`https://guatcloud.com/${lang}/services/aws-consulting`}>{content.consulting}</a>
+      </div>
+    </article>
+  </main>
+</Layout>

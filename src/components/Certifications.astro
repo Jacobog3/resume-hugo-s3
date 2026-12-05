@@ -6,13 +6,16 @@ interface Props {
 }
 
 const { certifications } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
 ---
 
 <section id="certifications" class="section" style="background: var(--bg-secondary);">
   <div class="section-inner">
 
-    <p class="section-kicker">Credentials</p>
     <h2 class="section-title">{certifications.title}</h2>
+    <a class="btn-outline mb-8" href="https://www.credly.com/users/jacobog/badges">
+      {certifications.credlyProfileLabel}
+    </a>
 
     <!-- Golden Jacket banner -->
     <div
@@ -86,7 +89,7 @@ const { certifications } = Astro.props;
         >
           {category.items.map((cert) => (
             <a
-              href={cert.url}
+              href={`https://www.credly.com/badges/${cert.id}/public_url`}
               target="_blank"
               rel="noopener"
               class="cert-badge"
@@ -94,12 +97,16 @@ const { certifications } = Astro.props;
             >
               <img
                 src={cert.image}
-                alt={cert.title}
+                alt=""
                 loading="lazy"
                 width="80"
                 height="80"
               />
-              <span>{cert.title.replace('AWS Certified ', '').replace(' – ', ' – ')}</span>
+              <span>{cert.title.replace('AWS Certified ', '')}</span>
+              <span><time datetime={cert.issuedOn}>{cert.issuedOn.slice(0, 4)}</time></span>
+              {'expiresOn' in cert && cert.expiresOn && cert.expiresOn < today && (
+                <span>{certifications.expiredLabel}</span>
+              )}
             </a>
           ))}
         </div>

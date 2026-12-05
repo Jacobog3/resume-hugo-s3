@@ -46,8 +46,8 @@ const { projects } = Astro.props;
           </div>
           <a
             href={project.ctaUrl}
-            target={project.ctaUrl.startsWith('mailto') ? '_self' : '_blank'}
-            rel={project.ctaUrl.startsWith('mailto') ? '' : 'noopener'}
+            target={project.ctaUrl.startsWith('https://') ? '_blank' : undefined}
+            rel={project.ctaUrl.startsWith('https://') ? 'noopener' : undefined}
             class="btn-outline"
             style="align-self: flex-start;"
           >

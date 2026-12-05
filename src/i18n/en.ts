@@ -1,3 +1,5 @@
+import { credentialGroups } from '../lib/credentials';
+
 export const en = {
   lang: 'en',
   nav: {
@@ -14,13 +16,13 @@ export const en = {
     name: 'Jacobo Gonzalez',
     subtitle: 'I design resilient AWS platforms and delivery pipelines that help teams ship with confidence.',
     description: 'I work across cloud architecture, automation, and infrastructure delivery with a strong networking foundation. My focus is building systems that are scalable, practical to operate, and clear for teams to own after launch.',
-    badges: ['10+ years in infrastructure', 'AWS Solutions Architect Professional', 'DevOps + networking depth'],
-    cta: 'View Resume',
-    ctaUrl: 'https://www.kickresume.com/cv/3L5o80/',
-    ctaSecondary: 'Email Me',
-    ctaSecondaryUrl: 'mailto:me@jacobogonzalez.com',
+    badges: ['10+ years in infrastructure', 'AWS architecture & Terraform', 'DevOps + networking depth'],
+    cta: 'View projects',
+    ctaUrl: '#projects',
+    ctaSecondary: 'View résumé',
+    ctaSecondaryUrl: 'https://www.kickresume.com/cv/3L5o80/',
     goldenJacketLabel: 'AWS Golden Jacket',
-    goldenJacketSub: 'All 12 AWS certifications — a rare achievement held by fewer than 100 people globally.',
+    goldenJacketSub: 'Earned all 12 AWS certifications in the AWS Golden Jacket portfolio.',
   },
   about: {
     title: 'About',
@@ -153,104 +155,19 @@ I enjoy turning messy technical constraints into clear execution plans, mentorin
     ],
   },
   certifications: {
-    title: 'Certifications',
-    goldenJacketNote: 'AWS Golden Jacket — all 12 available AWS certifications achieved.',
+    title: 'Certifications and badges',
+    goldenJacketNote: 'I earned all 12 AWS certifications in the Golden Jacket portfolio. This section also records credentials that have since expired.',
+    credlyProfileLabel: 'View my Credly profile',
+    expiredLabel: 'Expired',
     categories: [
-      {
-        label: 'AWS Professional',
-        items: [
-          {
-            title: 'AWS Certified Solutions Architect – Professional',
-            image: '/images/certs/aws-sap.png',
-            url: 'https://www.credly.com/badges/fe03d8a2-cae3-4a12-8938-480574991dbc/public_url',
-          },
-          {
-            title: 'AWS Certified DevOps Engineer – Professional',
-            image: '/images/certs/aws-devops-pro.png',
-            url: 'https://www.credly.com/badges/b6111895-dd5c-4f98-94a2-eda4dd03e445/public_url',
-          },
-        ],
-      },
-      {
-        label: 'AWS Specialty',
-        items: [
-          {
-            title: 'AWS Certified Advanced Networking – Specialty',
-            image: '/images/certs/aws-ans.png',
-            url: 'https://www.credly.com/badges/eee986f6-b685-46a3-8bee-2e007cbaf3dc/public_url',
-          },
-          {
-            title: 'AWS Certified Security – Specialty',
-            image: '/images/certs/aws-security.png',
-            url: 'https://www.credly.com/badges/40145801-6a77-4201-b47e-cfcba19c7cd9/public_url',
-          },
-          {
-            title: 'AWS Certified Machine Learning – Specialty',
-            image: '/images/certs/aws-ml-specialty.png',
-            url: 'https://www.credly.com/badges/32de43d3-1e2d-4cd6-9bcf-1d98b103655a/public_url',
-          },
-        ],
-      },
-      {
-        label: 'AWS Associate',
-        items: [
-          {
-            title: 'AWS Certified Solutions Architect – Associate',
-            image: '/images/certs/aws-saa.png',
-            url: 'https://www.credly.com/badges/77fbcfc3-e1bb-472e-a2d0-e429b26f533d/public_url',
-          },
-          {
-            title: 'AWS Certified Developer – Associate',
-            image: '/images/certs/aws-developer.png',
-            url: 'https://www.credly.com/badges/e750befa-4a45-4f57-994a-6d3a241ea1aa/public_url',
-          },
-          {
-            title: 'AWS Certified SysOps Administrator – Associate',
-            image: '/images/certs/aws-sysops.png',
-            url: 'https://www.credly.com/badges/d0a09e00-d3c7-4404-a1e0-6eeee9acbef1/public_url',
-          },
-          {
-            title: 'AWS Certified Data Engineer – Associate',
-            image: '/images/certs/aws-data-engineer.png',
-            url: 'https://www.credly.com/badges/09914c4f-fcd4-4d5f-9eab-641d2bf8e9c3/public_url',
-          },
-          {
-            title: 'AWS Certified Machine Learning Engineer – Associate',
-            image: '/images/certs/aws-ml-engineer.png',
-            url: 'https://www.credly.com/badges/b6bdcdfa-c543-41f1-8815-25592149be6f/public_url',
-          },
-        ],
-      },
-      {
-        label: 'AWS Foundational',
-        items: [
-          {
-            title: 'AWS Certified Cloud Practitioner',
-            image: '/images/certs/aws-cloud-practitioner.png',
-            url: 'https://www.credly.com/badges/cc992dc1-e202-4b36-80fe-f9c300ff4a44/public_url',
-          },
-          {
-            title: 'AWS Certified AI Practitioner',
-            image: '/images/certs/aws-ai-practitioner.png',
-            url: 'https://www.credly.com/badges/11222e2a-50ac-4237-b780-99cde561cf70/public_url',
-          },
-        ],
-      },
-      {
-        label: 'Other',
-        items: [
-          {
-            title: 'Microsoft Certified: Azure Fundamentals',
-            image: '/images/certs/azure-fundamentals.png',
-            url: 'https://www.credly.com/badges/630305a6-83c6-4f48-870f-c852784b5eb6/public_url',
-          },
-          {
-            title: 'Cisco Certified Network Professional Enterprise',
-            image: '/images/certs/ccnp.png',
-            url: 'https://www.credly.com/badges/236b07cd-350f-4039-ae88-05115bb9220d/public_url',
-          },
-        ],
-      },
+      { label: 'AWS Professional', items: credentialGroups.awsProfessional },
+      { label: 'AWS Specialty', items: credentialGroups.awsSpecialty },
+      { label: 'AWS Associate', items: credentialGroups.awsAssociate },
+      { label: 'AWS Foundational', items: credentialGroups.awsFoundational },
+      { label: 'AWS Skill Validations and Demonstrations', items: credentialGroups.awsValidations },
+      { label: 'AWS Early Adopter Badges', items: credentialGroups.awsEarlyAdopter },
+      { label: 'Microsoft', items: credentialGroups.microsoft },
+      { label: 'Cisco', items: credentialGroups.cisco },
     ],
   },
   projects: {
@@ -260,22 +177,22 @@ I enjoy turning messy technical constraints into clear execution plans, mentorin
         title: 'Cloud Migration Foundations',
         badges: ['AWS', 'Landing Zones', 'IaC'],
         content: 'Landing zones, IAM baselines, reusable infrastructure, and rollout paths for teams moving from on-prem or ad-hoc cloud setups into maintainable AWS environments.',
-        cta: 'Start a conversation',
-        ctaUrl: 'mailto:me@jacobogonzalez.com',
+        cta: 'Explore AWS consulting',
+        ctaUrl: 'https://guatcloud.com/en/services/aws-consulting',
       },
       {
         title: 'Platform Automation & CI/CD',
         badges: ['Terraform', 'Pipelines', 'Containers'],
         content: 'Delivery workflows that reduce manual steps and help teams ship consistently, from infrastructure provisioning to application deployment and ongoing operations.',
-        cta: 'Talk about your platform',
-        ctaUrl: 'mailto:me@jacobogonzalez.com',
+        cta: 'Explore DevOps services',
+        ctaUrl: 'https://guatcloud.com/en/services/infrastructure-as-code',
       },
       {
         title: 'This Portfolio on AWS',
         badges: ['Astro', 'S3', 'Route 53', 'GitHub Actions'],
         content: 'A lightweight personal site deployed as static infrastructure with automated delivery and global distribution.',
-        cta: 'View source',
-        ctaUrl: 'https://github.com/Jacobog3/resume-hugo-s3',
+        cta: 'Read the case study',
+        ctaUrl: '/projects/aws-portfolio/',
       },
     ],
   },

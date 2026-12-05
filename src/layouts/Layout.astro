@@ -1,13 +1,33 @@
 ---
 import '../styles/global.css';
+import { localizedRoutes, type Language, type PageId } from '../lib/routes';
 
 interface Props {
   title: string;
   description?: string;
-  lang: string;
+  lang: Language;
+  page?: PageId;
 }
 
-const { title, description = '', lang } = Astro.props;
+const { title, description = '', lang, page = 'home' } = Astro.props;
+const routes = localizedRoutes[page];
+const canonical = new URL(routes[lang], Astro.site).href;
+const image = new URL('/images/profile.jpg', Astro.site).href;
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical,
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': new URL('/#jacobo-gonzalez', Astro.site).href,
+    name: 'Jacobo Gonzalez',
+    url: new URL('/', Astro.site).href,
+    image,
+    jobTitle: lang === 'es' ? 'Arquitecto Cloud e Ingeniero DevOps' : 'Cloud Architect and DevOps Engineer',
+    sameAs: ['https://www.linkedin.com/in/jacobog/', 'https://github.com/Jacobog3'],
+  },
+};
 ---
 
 <!doctype html>
@@ -18,6 +38,18 @@ const { title, description = '', lang } = Astro.props;
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(routes.en, Astro.site)} />
+    <link rel="alternate" hreflang="es" href={new URL(routes.es, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(routes.en, Astro.site)} />
+    <meta property="og:type" content={page === 'home' ? 'profile' : 'article'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Jacobo Gonzalez" />
+    <meta name="twitter:card" content="summary" />
+    {page === 'home' && <script type="application/ld+json" set:html={JSON.stringify(profile)} />}
     <link rel="icon" type="image/svg+xml" href="/images/fav.svg" />
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
