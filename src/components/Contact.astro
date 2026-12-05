@@ -90,4 +90,8 @@ const { contact } = Astro.props;
     <a href="https://astro.build" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: none;">Astro</a>
     {contact.footerHostedOn}
   </p>
+  <p class="mt-2 font-sans text-sm" style="color: var(--text-secondary);">
+    {contact.footerConsulting}
+    <a href={contact.footerConsultingUrl} class="font-semibold underline underline-offset-4" style="color: var(--primary);">GuatCloud</a>
+  </p>
 </footer>

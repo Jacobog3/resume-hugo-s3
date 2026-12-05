@@ -203,6 +203,8 @@ Disfruto convertir restricciones técnicas complejas en planes de ejecución cla
     ],
   },
   contact: {
+    footerConsulting: 'Consultoría AWS y DevOps en',
+    footerConsultingUrl: 'https://guatcloud.com/es',
     footerBuiltWith: 'Creado con',
     footerHostedOn: 'y desplegado en AWS',
     title: 'Construyamos algo confiable',

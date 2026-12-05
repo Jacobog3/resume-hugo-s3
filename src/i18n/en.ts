@@ -202,6 +202,8 @@ I enjoy turning messy technical constraints into clear execution plans, mentorin
     ],
   },
   contact: {
+    footerConsulting: 'AWS and DevOps consulting at',
+    footerConsultingUrl: 'https://guatcloud.com/en',
     footerBuiltWith: 'Built with',
     footerHostedOn: 'and deployed on AWS',
     title: "Let's build something reliable",
