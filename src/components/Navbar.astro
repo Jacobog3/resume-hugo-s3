@@ -1,11 +1,15 @@
 ---
 import type { SiteContent } from '../i18n/en';
+import { localizedRoutes, type Language } from '../lib/routes';
 
 interface Props {
   nav: SiteContent['nav'];
+  lang: Language;
 }
 
-const { nav } = Astro.props;
+const { nav, lang } = Astro.props;
+const targetLanguage = lang === 'es' ? 'en' : 'es';
+const languageUrl = targetLanguage === 'en' ? '/?lang=en' : localizedRoutes.home.es;
 ---
 
 <header
@@ -14,7 +18,7 @@ const { nav } = Astro.props;
 >
   <div class="section-inner h-full flex items-center justify-between">
     <!-- Logo -->
-    <a href={nav.langSwitchUrl === '/' ? '#top' : '/es#top'} class="flex items-center gap-2 no-underline">
+    <a href="#top" class="flex items-center gap-2 no-underline">
       <img src="/images/logo4.png" alt="Jacobo Gonzalez" class="h-8 w-auto" />
       <span
         style="font-family: var(--font-sans); font-weight: 700; font-size: 1rem; color: var(--text);"
@@ -33,17 +37,20 @@ const { nav } = Astro.props;
 
       <!-- Language switch -->
       <a
-        href={nav.langSwitchUrl}
+        href={languageUrl}
         class="nav-lang"
-        title="Switch language"
+        title={nav.langSwitchTitle}
+        lang={targetLanguage}
+        hreflang={targetLanguage}
+        data-portfolio-language={targetLanguage}
       >
         {nav.langSwitch}
       </a>
 
       <!-- Dark mode toggle -->
       <button
-        id="theme-toggle"
-        aria-label="Toggle dark mode"
+        data-theme-toggle
+        aria-label={nav.themeToggle}
         style="
           background: none;
           border: 1px solid var(--border);
@@ -55,16 +62,23 @@ const { nav } = Astro.props;
           line-height: 1.4;
         "
       >
-        <span id="theme-icon">🌙</span>
+        <span data-theme-icon aria-hidden="true">🌙</span>
       </button>
     </nav>
 
     <!-- Mobile: lang + dark + hamburger -->
     <div class="md:hidden flex items-center gap-3">
-      <a href={nav.langSwitchUrl} class="nav-lang">{nav.langSwitch}</a>
+      <a
+        href={languageUrl}
+        class="nav-lang"
+        title={nav.langSwitchTitle}
+        lang={targetLanguage}
+        hreflang={targetLanguage}
+        data-portfolio-language={targetLanguage}
+      >{nav.langSwitch}</a>
       <button
-        id="theme-toggle"
-        aria-label="Toggle dark mode"
+        data-theme-toggle
+        aria-label={nav.themeToggle}
         style="
           background: none;
           border: 1px solid var(--border);
@@ -75,11 +89,13 @@ const { nav } = Astro.props;
           color: var(--text);
         "
       >
-        <span id="theme-icon">🌙</span>
+        <span data-theme-icon aria-hidden="true">🌙</span>
       </button>
       <button
         id="mobile-menu-btn"
-        aria-label="Open menu"
+        aria-label={nav.mobileMenu}
+        aria-controls="mobile-menu"
+        aria-expanded="false"
         style="
           background: none;
           border: none;

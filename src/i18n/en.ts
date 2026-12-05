@@ -9,7 +9,9 @@ export const en = {
     projects: 'Projects',
     contact: 'Contact',
     langSwitch: 'Español',
-    langSwitchUrl: '/es',
+    langSwitchTitle: 'Switch to Spanish',
+    themeToggle: 'Toggle dark mode',
+    mobileMenu: 'Navigation menu',
   },
   hero: {
     greeting: 'Cloud Architecture & DevOps from Guatemala',
@@ -197,6 +199,8 @@ I enjoy turning messy technical constraints into clear execution plans, mentorin
     ],
   },
   contact: {
+    footerBuiltWith: 'Built with',
+    footerHostedOn: 'and deployed on AWS',
     title: "Let's build something reliable",
     content: "If you're planning a migration, improving your AWS foundations, or tightening delivery automation, I'd be happy to hear what you're building.",
     email: 'me@jacobogonzalez.com',

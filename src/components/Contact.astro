@@ -17,7 +17,6 @@ const { contact } = Astro.props;
         text-align: center;
       "
     >
-      <p class="section-kicker" style="justify-content: center;">{contact.title}</p>
       <h2 class="section-title" style="text-align: center;">{contact.title}</h2>
 
       <p style="color: var(--text-secondary); line-height: 1.75; margin-bottom: 2.5rem; font-size: 1.05rem;">
@@ -87,8 +86,8 @@ const { contact } = Astro.props;
       margin: 0;
     "
   >
-    &copy; {new Date().getFullYear()} Jacobo Gonzalez &mdash; Built with
+    &copy; {new Date().getFullYear()} Jacobo Gonzalez &mdash; {contact.footerBuiltWith}
     <a href="https://astro.build" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: none;">Astro</a>
-    &amp; deployed on AWS
+    {contact.footerHostedOn}
   </p>
 </footer>

@@ -43,7 +43,13 @@ const content = {
     <article class="section-inner max-w-3xl!">
       <nav class="mb-10 flex flex-wrap gap-4">
         <a class="btn-outline" href={`${localizedRoutes.home[lang]}#projects`}>{content.back}</a>
-        <a class="btn-outline" href={localizedRoutes.portfolioCase[otherLanguage]} hreflang={otherLanguage} lang={otherLanguage}>{content.language}</a>
+        <a
+          class="btn-outline"
+          href={localizedRoutes.portfolioCase[otherLanguage]}
+          hreflang={otherLanguage}
+          lang={otherLanguage}
+          data-portfolio-language={otherLanguage}
+        >{content.language}</a>
       </nav>
       <h1 class="section-title">{content.title}</h1>
       <p class="my-5 text-lg" style="color: var(--text-secondary);">{content.description}</p>

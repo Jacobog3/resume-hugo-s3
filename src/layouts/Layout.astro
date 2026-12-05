@@ -35,6 +35,22 @@ const profile = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {page === 'home' && lang === 'en' && (
+      <script is:inline define:vars={{ spanishHome: localizedRoutes.home.es }}>
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.get('lang') === 'en') {
+            localStorage.setItem('portfolio-language', 'en');
+            url.searchParams.delete('lang');
+            window.history.replaceState(window.history.state, '', url);
+          } else if (localStorage.getItem('portfolio-language') === 'es') {
+            window.location.replace(`${spanishHome}${url.search}${url.hash}`);
+          }
+        } catch {
+          // The language links still work when storage is unavailable.
+        }
+      </script>
+    )}
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -78,34 +94,50 @@ const profile = {
   </head>
   <body style="background-color: var(--bg); color: var(--text);">
     <slot />
-    <!-- Dark mode toggle script -->
     <script>
-      const toggle = document.getElementById('theme-toggle');
-      if (toggle) {
+      document.querySelectorAll('[data-portfolio-language]').forEach(link => {
+        link.addEventListener('click', () => {
+          const language = link.getAttribute('data-portfolio-language');
+          if (!language) return;
+          try {
+            localStorage.setItem('portfolio-language', language);
+          } catch {
+            // The link still opens the selected language.
+          }
+        });
+      });
+
+      const themeIcons = document.querySelectorAll('[data-theme-icon]');
+      const updateThemeIcons = () => {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeIcons.forEach(icon => { icon.textContent = dark ? '☀️' : '🌙'; });
+      };
+
+      document.querySelectorAll('[data-theme-toggle]').forEach(toggle => {
         toggle.addEventListener('click', () => {
           const current = document.documentElement.getAttribute('data-theme');
           const next = current === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
+          updateThemeIcons();
           localStorage.setItem('theme', next);
-          const icon = document.getElementById('theme-icon');
-          if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌙';
         });
-        // Set initial icon
-        const theme = document.documentElement.getAttribute('data-theme');
-        const icon = document.getElementById('theme-icon');
-        if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
-      }
+      });
+      updateThemeIcons();
 
       // Mobile menu toggle
       const menuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       if (menuBtn && mobileMenu) {
         menuBtn.addEventListener('click', () => {
-          mobileMenu.classList.toggle('hidden');
+          const hidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!hidden));
         });
         // Close on link click
         mobileMenu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
         });
       }
     </script>

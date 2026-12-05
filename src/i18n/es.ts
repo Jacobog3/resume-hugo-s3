@@ -10,7 +10,9 @@ export const es: SiteContent = {
     projects: 'Proyectos',
     contact: 'Contacto',
     langSwitch: 'English',
-    langSwitchUrl: '/',
+    langSwitchTitle: 'Cambiar a inglés',
+    themeToggle: 'Cambiar el tema oscuro',
+    mobileMenu: 'Menú de navegación',
   },
   hero: {
     greeting: 'Arquitectura Cloud y DevOps desde Guatemala',
@@ -48,7 +50,7 @@ Disfruto convertir restricciones técnicas complejas en planes de ejecución cla
     title: 'Experiencia',
     items: [
       {
-        job: 'Cloud & DevOps Engineer',
+        job: 'Ingeniero Cloud y DevOps',
         company: 'Triumph Tech',
         companyUrl: 'https://www.triumphtech.com',
         date: 'Abr 2022 – Presente',
@@ -198,6 +200,8 @@ Disfruto convertir restricciones técnicas complejas en planes de ejecución cla
     ],
   },
   contact: {
+    footerBuiltWith: 'Creado con',
+    footerHostedOn: 'y desplegado en AWS',
     title: 'Construyamos algo confiable',
     content: 'Si estás planificando una migración, mejorando tus fundamentos en AWS o optimizando tu automatización de entrega, me encantaría saber qué estás construyendo.',
     email: 'me@jacobogonzalez.com',
