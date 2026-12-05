@@ -33,20 +33,48 @@ jobs:
         run: npm run build
 
       - name: Deploy to S3
+        shell: bash
+        env:
+          SITE_BUCKET: jacobogonzalez-hugo-website
         run: |
-          aws s3 sync dist/ s3://jacobogonzalez-hugo-website \
+          route_pages=()
+          route_exclusions=()
+          while IFS= read -r -d '' page; do
+            route_pages+=("$page")
+            route="${page#dist/}"
+            route="${route%/index.html}"
+            route_exclusions+=(--exclude "$route" --exclude "$route/")
+          done < <(find dist -mindepth 2 -type f -name index.html -print0)
+
+          aws s3 sync dist/ "s3://$SITE_BUCKET" \
             --delete \
             --cache-control "max-age=630720000, no-transform, public" \
             --exclude "*.html" \
             --exclude "*.xml" \
-            --exclude "*.json"
-          aws s3 sync dist/ s3://jacobogonzalez-hugo-website \
+            --exclude "*.json" \
+            --exclude "robots.txt" \
+            "${route_exclusions[@]}"
+          aws s3 sync dist/ "s3://$SITE_BUCKET" \
             --delete \
             --cache-control "no-cache, no-store, must-revalidate" \
             --exclude "*" \
             --include "*.html" \
             --include "*.xml" \
-            --include "*.json"
+            --include "*.json" \
+            --include "robots.txt" \
+            "${route_exclusions[@]}"
+
+          # An S3 REST origin serves these URLs as exact object keys.
+          for page in "${route_pages[@]}"; do
+            route="${page#dist/}"
+            route="${route%/index.html}"
+            for key in "$route" "$route/"; do
+              aws s3api put-object \
+                --bucket "$SITE_BUCKET" --key "$key" --body "$page" \
+                --content-type "text/html; charset=utf-8" \
+                --cache-control "no-cache, no-store, must-revalidate" >/dev/null
+            done
+          done
 
       - name: Invalidate CloudFront cache
         if: ${{ env.CLOUDFRONT_DISTRIBUTION_ID != '' }}

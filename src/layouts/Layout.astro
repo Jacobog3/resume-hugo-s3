@@ -12,7 +12,7 @@ interface Props {
 const { title, description = '', lang, page = 'home' } = Astro.props;
 const routes = localizedRoutes[page];
 const canonical = new URL(routes[lang], Astro.site).href;
-const image = new URL('/images/profile.jpg', Astro.site).href;
+const image = new URL('/images/profile-2026.jpg', Astro.site).href;
 const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
