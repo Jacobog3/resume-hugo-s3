@@ -16,11 +16,12 @@ const languageUrl = targetLanguage === 'en' ? '/?lang=en' : localizedRoutes.home
   class="navbar-glass fixed top-0 left-0 right-0 z-50 h-16"
   style="height: var(--navbar-h);"
 >
-  <div class="section-inner h-full flex items-center justify-between">
+  <div class="section-inner h-full flex items-center justify-between gap-3">
     <!-- Logo -->
-    <a href="#top" class="flex items-center gap-2 no-underline">
-      <img src="/images/logo4.png" alt="Jacobo Gonzalez" class="h-8 w-auto" />
+    <a href="#top" class="flex min-w-0 items-center gap-2 no-underline">
+      <img src="/images/logo4.png" alt="" class="h-8 w-auto shrink-0" />
       <span
+        class="truncate"
         style="font-family: var(--font-sans); font-weight: 700; font-size: 1rem; color: var(--text);"
       >
         Jacobo Gonzalez
@@ -29,10 +30,10 @@ const languageUrl = targetLanguage === 'en' ? '/?lang=en' : localizedRoutes.home
 
     <!-- Desktop nav -->
     <nav class="hidden md:flex items-center gap-6">
+      <a href="#projects" class="nav-link">{nav.projects}</a>
       <a href="#about" class="nav-link">{nav.about}</a>
       <a href="#experience" class="nav-link">{nav.experience}</a>
       <a href="#certifications" class="nav-link">{nav.certifications}</a>
-      <a href="#projects" class="nav-link">{nav.projects}</a>
       <a href="#contact" class="nav-link">{nav.contact}</a>
 
       <!-- Language switch -->
@@ -67,7 +68,7 @@ const languageUrl = targetLanguage === 'en' ? '/?lang=en' : localizedRoutes.home
     </nav>
 
     <!-- Mobile: lang + dark + hamburger -->
-    <div class="md:hidden flex items-center gap-3">
+    <div class="md:hidden flex shrink-0 items-center gap-2.5">
       <a
         href={languageUrl}
         class="nav-lang"
@@ -119,10 +120,10 @@ const languageUrl = targetLanguage === 'en' ? '/?lang=en' : localizedRoutes.home
     class="hidden md:hidden navbar-glass"
     style="border-top: 1px solid var(--border); padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;"
   >
+    <a href="#projects" class="nav-link">{nav.projects}</a>
     <a href="#about" class="nav-link">{nav.about}</a>
     <a href="#experience" class="nav-link">{nav.experience}</a>
     <a href="#certifications" class="nav-link">{nav.certifications}</a>
-    <a href="#projects" class="nav-link">{nav.projects}</a>
     <a href="#contact" class="nav-link">{nav.contact}</a>
   </div>
 </header>

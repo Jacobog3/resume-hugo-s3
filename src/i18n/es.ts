@@ -15,17 +15,16 @@ export const es: SiteContent = {
     mobileMenu: 'Menú de navegación',
   },
   hero: {
-    greeting: 'Arquitectura Cloud y DevOps desde Guatemala',
+    location: 'Guatemala',
     name: 'Jacobo Gonzalez',
-    subtitle: 'Diseño plataformas AWS resilientes y pipelines de entrega que ayudan a los equipos a lanzar con confianza.',
-    description: 'Trabajo en arquitectura cloud, automatización e infraestructura con una sólida base en redes. Me enfoco en construir sistemas escalables, prácticos de operar y que los equipos puedan mantener después del lanzamiento.',
-    badges: ['10+ años en infraestructura', 'Arquitectura AWS y Terraform', 'Profundidad en DevOps y redes'],
+    subtitle: 'Arquitectura AWS y DevOps.',
+    description: 'Diseño plataformas en AWS y construyo con Terraform, contenedores y CI/CD la infraestructura que los equipos necesitan para operarlas.',
     cta: 'Ver proyectos',
     ctaUrl: '#projects',
     ctaSecondary: 'Ver currículum',
     ctaSecondaryUrl: 'https://www.kickresume.com/cv/3L5o80/',
     goldenJacketLabel: 'AWS Golden Jacket',
-    goldenJacketSub: 'Obtuve las 12 certificaciones AWS del portafolio Golden Jacket.',
+    goldenJacketSub: '12 certificaciones AWS obtenidas',
   },
   about: {
     title: 'Acerca de',
@@ -174,28 +173,32 @@ Disfruto convertir restricciones técnicas complejas en planes de ejecución cla
     ],
   },
   projects: {
-    title: 'Lo que entrego',
+    title: 'Proyectos y publicaciones',
+    portfolio: {
+      kind: 'Caso de estudio',
+      title: 'Cómo desplegué este portafolio en AWS',
+      content: 'Un sitio bilingüe con Astro, despliegues automatizados, alojamiento estático en S3 y distribución con CloudFront.',
+      cta: 'Leer el caso técnico',
+    },
+    containerGuide: {
+      kind: 'Guía de arquitectura',
+      title: '¿Amazon ECS o EKS?',
+      content: 'Cómo evalúo la carga de trabajo, la experiencia del equipo y las responsabilidades operativas para elegir una plataforma de contenedores.',
+      cta: 'Leer la guía de decisión',
+    },
+    servicesTitle: 'Consultoría con GuatCloud',
     items: [
       {
         title: 'Fundamentos para Migraciones Cloud',
-        badges: ['AWS', 'Landing Zones', 'IaC'],
         content: 'Landing zones, líneas base de IAM, infraestructura reutilizable y planes de lanzamiento para equipos que migran desde on-prem o configuraciones cloud ad-hoc a entornos AWS mantenibles.',
         cta: 'Ver consultoría AWS',
         ctaUrl: 'https://guatcloud.com/es/services/aws-consulting',
       },
       {
         title: 'Automatización de Plataformas y CI/CD',
-        badges: ['Terraform', 'Pipelines', 'Contenedores'],
         content: 'Flujos de entrega que reducen pasos manuales y ayudan a los equipos a publicar de forma consistente, desde el aprovisionamiento de infraestructura hasta el despliegue de aplicaciones.',
         cta: 'Ver automatización con Terraform',
         ctaUrl: 'https://guatcloud.com/es/services/infrastructure-as-code',
-      },
-      {
-        title: 'Este Portafolio en AWS',
-        badges: ['Astro', 'S3', 'Route 53', 'GitHub Actions'],
-        content: 'Un sitio personal liviano desplegado como infraestructura estática con entrega automatizada y distribución global.',
-        cta: 'Leer el caso técnico',
-        ctaUrl: '/es/projects/aws-portfolio/',
       },
     ],
   },
@@ -209,6 +212,7 @@ Disfruto convertir restricciones técnicas complejas en planes de ejecución cla
     links: [
       { icon: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/jacobog/' },
       { icon: 'github', label: 'GitHub', url: 'https://github.com/Jacobog3' },
+      { icon: 'x', label: 'X', url: 'https://twitter.com/itsme_jacobo' },
     ],
   },
 };

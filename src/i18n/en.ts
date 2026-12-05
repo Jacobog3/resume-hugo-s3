@@ -14,17 +14,16 @@ export const en = {
     mobileMenu: 'Navigation menu',
   },
   hero: {
-    greeting: 'Cloud Architecture & DevOps from Guatemala',
+    location: 'Guatemala',
     name: 'Jacobo Gonzalez',
-    subtitle: 'I design resilient AWS platforms and delivery pipelines that help teams ship with confidence.',
-    description: 'I work across cloud architecture, automation, and infrastructure delivery with a strong networking foundation. My focus is building systems that are scalable, practical to operate, and clear for teams to own after launch.',
-    badges: ['10+ years in infrastructure', 'AWS architecture & Terraform', 'DevOps + networking depth'],
+    subtitle: 'AWS architecture and DevOps.',
+    description: 'I design AWS platforms and build the Terraform, container infrastructure, and deployment pipelines that teams use to operate them.',
     cta: 'View projects',
     ctaUrl: '#projects',
     ctaSecondary: 'View résumé',
     ctaSecondaryUrl: 'https://www.kickresume.com/cv/3L5o80/',
     goldenJacketLabel: 'AWS Golden Jacket',
-    goldenJacketSub: 'Earned all 12 AWS certifications in the AWS Golden Jacket portfolio.',
+    goldenJacketSub: '12 AWS certifications earned',
   },
   about: {
     title: 'About',
@@ -173,28 +172,32 @@ I enjoy turning messy technical constraints into clear execution plans, mentorin
     ],
   },
   projects: {
-    title: 'What I Deliver',
+    title: 'Selected work',
+    portfolio: {
+      kind: 'Case study',
+      title: 'How I deployed this portfolio on AWS',
+      content: 'A bilingual Astro site with automated releases, static hosting on S3, and delivery through CloudFront.',
+      cta: 'Read the case study',
+    },
+    containerGuide: {
+      kind: 'Architecture guide',
+      title: 'Amazon ECS or EKS?',
+      content: 'How I weigh workload requirements, team experience, and operational ownership when choosing a container platform.',
+      cta: 'Read the decision guide',
+    },
+    servicesTitle: 'Consulting through GuatCloud',
     items: [
       {
         title: 'Cloud Migration Foundations',
-        badges: ['AWS', 'Landing Zones', 'IaC'],
         content: 'Landing zones, IAM baselines, reusable infrastructure, and rollout paths for teams moving from on-prem or ad-hoc cloud setups into maintainable AWS environments.',
         cta: 'Explore AWS consulting',
         ctaUrl: 'https://guatcloud.com/en/services/aws-consulting',
       },
       {
         title: 'Platform Automation & CI/CD',
-        badges: ['Terraform', 'Pipelines', 'Containers'],
         content: 'Delivery workflows that reduce manual steps and help teams ship consistently, from infrastructure provisioning to application deployment and ongoing operations.',
         cta: 'Explore DevOps services',
         ctaUrl: 'https://guatcloud.com/en/services/infrastructure-as-code',
-      },
-      {
-        title: 'This Portfolio on AWS',
-        badges: ['Astro', 'S3', 'Route 53', 'GitHub Actions'],
-        content: 'A lightweight personal site deployed as static infrastructure with automated delivery and global distribution.',
-        cta: 'Read the case study',
-        ctaUrl: '/projects/aws-portfolio/',
       },
     ],
   },
@@ -208,6 +211,7 @@ I enjoy turning messy technical constraints into clear execution plans, mentorin
     links: [
       { icon: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/jacobog/' },
       { icon: 'github', label: 'GitHub', url: 'https://github.com/Jacobog3' },
+      { icon: 'x', label: 'X', url: 'https://twitter.com/itsme_jacobo' },
     ],
   },
 };

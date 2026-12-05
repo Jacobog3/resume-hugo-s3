@@ -4,20 +4,20 @@ import { localizedRoutes, type Language } from '../lib/routes';
 
 interface Props {
   lang: Language;
+  page?: 'portfolioCase' | 'containerGuide';
 }
 
-const { lang } = Astro.props;
+const { lang, page = 'portfolioCase' } = Astro.props;
 const otherLanguage = lang === 'en' ? 'es' : 'en';
-const content = {
+const portfolioContent = {
   en: {
     title: 'Deploying a bilingual Astro portfolio to AWS',
     description: 'How I use Astro, GitHub Actions, S3, and CloudFront to publish and update a static portfolio.',
-    back: 'Back to projects',
-    language: 'Español',
     sections: [
       ['The goal', 'I wanted a bilingual professional portfolio with a repeatable deployment and minimal operational overhead. Astro turns the English and Spanish content into separate static pages.'],
       ['How a change goes live', 'A push to main triggers GitHub Actions. The workflow installs dependencies from the lockfile, builds the HTML and assets, and syncs the output to S3. CloudFront serves the site, and the workflow requests a cache invalidation when a distribution ID is configured.'],
       ['The caching decision', 'The deployment gives HTML and metadata revalidation-friendly cache headers so edited pages can be picked up quickly. Built assets have their own caching policy, and Astro fingerprints the generated CSS.'],
+      ['Publishing directory URLs', 'Astro generates a separate index.html for each page. The deployment also publishes nested pages under their clean URL keys in S3 so CloudFront can serve both slash variants. Canonical links point to the trailing-slash version.'],
     ],
     source: 'Inspect the deployment workflow',
     consulting: 'Explore AWS consulting at GuatCloud',
@@ -25,31 +25,62 @@ const content = {
   es: {
     title: 'Cómo desplegué un portafolio bilingüe con Astro y AWS',
     description: 'Cómo uso Astro, GitHub Actions, S3 y CloudFront para publicar y actualizar un portafolio estático.',
-    back: 'Volver a proyectos',
-    language: 'English',
     sections: [
       ['El objetivo', 'Quería un portafolio profesional bilingüe con un despliegue repetible y poco mantenimiento. Astro convierte el contenido en inglés y español en páginas estáticas con sus propias URLs.'],
       ['Cómo se publica un cambio', 'Un push a main activa GitHub Actions. El flujo instala las dependencias desde el lockfile, compila el HTML y los recursos y sincroniza la salida con S3. CloudFront distribuye el sitio y el flujo solicita una invalidación de caché cuando se configura el ID de distribución.'],
       ['La decisión de caché', 'El despliegue asigna al HTML y a los metadatos encabezados que facilitan la revalidación cuando cambia una página. Los recursos tienen otra política de caché y Astro identifica el CSS generado con un hash.'],
+      ['Publicación de las rutas', 'Astro genera un index.html para cada página. El despliegue también publica las páginas anidadas con las claves de sus URLs en S3 para que CloudFront sirva ambas variantes de la ruta. Los enlaces canónicos apuntan a la versión con barra final.'],
     ],
     source: 'Ver el flujo de despliegue',
     consulting: 'Ver consultoría AWS en GuatCloud',
   },
-}[lang];
+};
+
+const containerContent = {
+  en: {
+    title: 'Amazon ECS or EKS? Start with the workload',
+    description: 'A practical way to decide which container platform fits the application and the team that will operate it.',
+    sections: [
+      ['Define the operating requirements', 'Start with how the service will be deployed, scaled and recovered. List the hard requirements, such as an existing Kubernetes operator, and identify who will own deployment, observability and incident response.'],
+      ['When I would start with ECS', 'For an AWS-based API or background worker that does not rely on Kubernetes APIs, I would evaluate ECS first. Its task and service model can cover deployment and scaling with fewer platform abstractions for the team to operate.'],
+      ['When I would start with EKS', 'If the application depends on a Kubernetes operator, or the organization already operates a Kubernetes platform with shared policies and tooling, I would evaluate EKS. I would confirm which platform responsibilities the team already covers and which would be new.'],
+      ['Compare both options with the same pilot', 'Use the same application image and traffic on both platforms. Test a normal release, a rollback and a capacity spike. Compare the bill under comparable usage, and record how many operational steps the on-call team had to perform.'],
+    ],
+    source: 'Read the AWS container decision guide',
+  },
+  es: {
+    title: '¿Amazon ECS o EKS? Empieza por la carga de trabajo',
+    description: 'Un criterio práctico para elegir una plataforma de contenedores según la aplicación y el equipo que la va a operar.',
+    sections: [
+      ['Define qué necesita la operación', 'Empieza por cómo se desplegará, escalará y recuperará el servicio. Anota los requisitos imprescindibles, como un operador de Kubernetes existente, y define quién se encargará de los despliegues, la observabilidad y la atención de incidentes.'],
+      ['Cuándo empezaría con ECS', 'Para una API o un proceso en segundo plano en AWS que no depende de las API de Kubernetes, evaluaría ECS primero. Su modelo de tareas y servicios puede cubrir el despliegue y el escalado con menos componentes de plataforma que operar.'],
+      ['Cuándo empezaría con EKS', 'Si la aplicación depende de un operador de Kubernetes, o la organización ya opera una plataforma Kubernetes con herramientas y políticas compartidas, evaluaría EKS. Confirmaría qué responsabilidades de plataforma ya cubre el equipo y cuáles serían nuevas.'],
+      ['Compara ambas opciones con el mismo piloto', 'Usa la misma imagen de aplicación y el mismo tráfico. Prueba un despliegue habitual, una reversión y un pico de carga. Compara la factura bajo un uso equivalente y registra cuántos pasos operativos tuvo que ejecutar el equipo de guardia.'],
+    ],
+    source: 'Leer la guía de contenedores de AWS',
+  },
+};
+
+const content = (page === 'portfolioCase' ? portfolioContent : containerContent)[lang];
+const homeLabel = lang === 'es' ? 'Volver a proyectos' : 'Back to projects';
+const languageLabel = lang === 'es' ? 'English' : 'Español';
+const sourceUrl = page === 'portfolioCase'
+  ? 'https://github.com/Jacobog3/resume-hugo-s3/blob/main/.github/workflows/build.yml'
+  : 'https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html';
 ---
 
-<Layout title={`${content.title} | Jacobo Gonzalez`} description={content.description} lang={lang} page="portfolioCase">
+<Layout title={`${content.title} | Jacobo Gonzalez`} description={content.description} lang={lang} page={page}>
   <main class="section">
     <article class="section-inner max-w-3xl!">
       <nav class="mb-10 flex flex-wrap gap-4">
-        <a class="btn-outline" href={`${localizedRoutes.home[lang]}#projects`}>{content.back}</a>
+        <a class="btn-outline" href={`${localizedRoutes.home[lang]}#projects`}>{homeLabel}</a>
         <a
           class="btn-outline"
-          href={localizedRoutes.portfolioCase[otherLanguage]}
+          href={localizedRoutes[page][otherLanguage]}
           hreflang={otherLanguage}
           lang={otherLanguage}
           data-portfolio-language={otherLanguage}
-        >{content.language}</a>
+        >{languageLabel}</a>
       </nav>
       <h1 class="section-title">{content.title}</h1>
       <p class="my-5 text-lg" style="color: var(--text-secondary);">{content.description}</p>
@@ -60,8 +91,10 @@ const content = {
         </section>
       ))}
       <div class="flex flex-wrap gap-4">
-        <a class="btn-outline" href="https://github.com/Jacobog3/resume-hugo-s3/blob/main/.github/workflows/build.yml">{content.source}</a>
-        <a class="btn-primary" href={`https://guatcloud.com/${lang}/services/aws-consulting`}>{content.consulting}</a>
+        <a class="btn-outline" href={sourceUrl}>{content.source}</a>
+        {'consulting' in content && (
+          <a class="btn-primary" href={`https://guatcloud.com/${lang}/services/aws-consulting`}>{content.consulting}</a>
+        )}
       </div>
     </article>
   </main>
